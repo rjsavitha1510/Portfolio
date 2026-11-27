@@ -1,0 +1,1143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savitha R J | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3155A6;
+            --primary-dark: #172D59;
+            --secondary: #647FB8;
+            --accent: #8B9FE8;
+            --light: #F4F6FC;
+            --white: #FFFFFF;
+            --text: #28344A;
+            --muted: #68758A;
+            --border: #E2E7F1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 45px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 2px 15px rgba(20,40,80,0.07);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 23px;
+            color: var(--primary-dark);
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 600;
+            margin-left: 18px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            padding: 12px 27px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 2px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-custom {
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 27px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #F4F6FC, #E9EEFB);
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 65px);
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 570px;
+            margin: 20px 0 25px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0 7px 10px 0;
+            border: 1px solid var(--border);
+        }
+
+        .profile-container {
+            max-width: 350px;
+            margin: auto;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 25px;
+            border: 8px solid white;
+            box-shadow: 0 20px 50px rgba(30,50,100,0.15);
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 20px;
+            left: -25px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: white;
+        }
+
+        .about-text {
+            color: var(--muted);
+            font-size: 16px;
+            margin-bottom: 17px;
+        }
+
+        .about-card {
+            background: var(--light);
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .about-card .info-item {
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-card .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .info-item span {
+            font-weight: 600;
+        }
+        .skills {
+            background: var(--light);
+        }
+
+        .skill-card {
+            height: 100%;
+            padding: 27px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(30,50,100,0.09);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: #E9EEFB;
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .skill-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-list span {
+            background: var(--light);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .experience {
+            background: white;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .experience-card:hover {
+            box-shadow: 0 12px 30px rgba(30,50,100,0.08);
+            transform: translateY(-5px);
+        }
+
+        .experience-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .company {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .experience-date {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+
+        .projects {
+            background: var(--light);
+        }
+
+        .project-card {
+            background: white;
+            height: 100%;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(30,50,100,0.10);
+        }
+
+        .project-top {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 27px;
+            min-height: 115px;
+        }
+
+        .project-top i {
+            font-size: 30px;
+        }
+
+        .project-body {
+            padding: 25px;
+        }
+
+        .project-body h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 13px;
+        }
+
+        .project-body p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-body h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 18px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .tech-stack li {
+            background: #E9EEFB;
+            color: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .education {
+            background: white;
+        }
+
+        .education-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 22px;
+        }
+
+        .education-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .education-card .year {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .education-card p {
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+        .contact {
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+        }
+
+        .contact p {
+            color: #E0E7F8;
+            max-width: 550px;
+            margin: 15px auto 30px;
+        }
+
+        .contact .btn {
+            margin: 5px;
+        }
+
+        .contact .btn-light {
+            color: var(--primary-dark);
+            font-weight: 700;
+            padding: 12px 23px;
+        }
+
+        .social-links {
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 25px;
+            margin: 0 12px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #BFCFFF;
+        }
+        footer {
+            background: #101F3E;
+            color: #D5DDF0;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+        @media(max-width: 991px) {
+            .hero {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile-container {
+                margin-top: 40px;
+                max-width: 300px;
+            }
+
+            .profile-image {
+                height: 320px;
+            }
+
+            .profile-badge {
+                left: -10px;
+            }
+        }
+
+        @media(max-width: 767px) {
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                padding: 10px 0;
+            }
+
+            .section-subtitle {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="#home">
+            Savitha R J<span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <p class="section-label">WELCOME TO MY PORTFOLIO</p>
+
+                <h1>
+                    Hi, I'm <span>Savitha R J</span>
+                </h1>
+
+                <h4 class="mt-3 fw-bold">
+                    Final-Year Information Technology Student
+                </h4>
+
+                <p class="hero-description">
+                    Passionate about Full Stack Development, Machine Learning
+                    and Cybersecurity. I enjoy building practical solutions
+                    and exploring emerging technologies.
+                </p>
+
+                <div class="mb-4">
+                    <span class="hero-tag">Java Developer</span>
+                    <span class="hero-tag">Full Stack Developer</span>
+                    <span class="hero-tag">Machine Learning</span>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 justify-content-lg-start justify-content-center">
+
+                    <a href="#projects" class="btn btn-primary-custom">
+                        Explore My Work <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline-custom">
+                        Contact Me
+                    </a>
+
+                </div>
+
+                <div class="social-links mt-4">
+                    <a href="mailto:rjsavitha005@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/savitharj2005/"
+                       target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="https://github.com/rjsavitha1510"
+                       target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="profile-container">
+                    <img src="assets/savitha.jpg"
+                         alt="Savitha R J profile photograph"
+                         class="profile-image">
+
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</header>
+<section class="about" id="about">
+    <div class="container">
+
+        <div class="row g-5 align-items-center">
+
+            <div class="col-lg-7">
+
+                <p class="section-label">GET TO KNOW ME</p>
+
+                <h2 class="section-title">About Me</h2>
+
+                <p class="about-text">
+                    I am a final-year B.Tech Information Technology student
+                    at Sri Krishna College of Engineering and Technology,
+                    Coimbatore.
+                </p>
+
+                <p class="about-text">
+                    I have gained practical experience through internships
+                    and academic projects in Full Stack Development,
+                    Machine Learning and Cybersecurity.
+                </p>
+
+                <p class="about-text">
+                    I have worked with technologies such as Java, React.js,
+                    Spring Boot, MySQL, Python and FastAPI. I enjoy solving
+                    technical problems and developing applications that
+                    address real-world challenges.
+                </p>
+
+                <p class="about-text">
+                    I am a quick learner, adaptable team player and
+                    enthusiastic technology learner. My goal is to build
+                    a successful career in the IT industry and contribute
+                    to innovative software solutions.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="about-card">
+
+                    <h4 class="fw-bold mb-3">Personal Information</h4>
+
+                    <div class="info-item">
+                        <strong><i class="bi bi-mortarboard"></i> Degree</strong>
+                        <span>B.Tech - Information Technology</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong><i class="bi bi-building"></i> Institution</strong>
+                        <span>SKCET, Coimbatore</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong><i class="bi bi-graph-up"></i> CGPA</strong>
+                        <span>8.52 / 10</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong><i class="bi bi-geo-alt"></i> Location</strong>
+                        <span>Chennai, Tamil Nadu</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong><i class="bi bi-calendar"></i> Graduation</strong>
+                        <span>May 2027</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="skills" id="skills">
+    <div class="container">
+
+        <div class="text-center">
+            <p class="section-label">MY TECHNICAL EXPERTISE</p>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">
+                Technologies and tools I use to build applications.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <h3>Programming Languages</h3>
+
+                    <div class="skill-list">
+                        <span>Java</span>
+                        <span>Python</span>
+                        <span>SQL</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        <i class="bi bi-window"></i>
+                    </div>
+
+                    <h3>Frontend Development</h3>
+
+                    <div class="skill-list">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>React.js</span>
+                        <span>Bootstrap</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        <i class="bi bi-server"></i>
+                    </div>
+
+                    <h3>Backend Development</h3>
+
+                    <div class="skill-list">
+                        <span>Spring Boot</span>
+                        <span>REST APIs</span>
+                        <span>Flask</span>
+                        <span>FastAPI</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        <i class="bi bi-database"></i>
+                    </div>
+
+                    <h3>Database</h3>
+
+                    <div class="skill-list">
+                        <span>MySQL</span>
+                        <span>SQL</span>
+                        <span>Database Management</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+
+                    <h3>Machine Learning</h3>
+
+                    <div class="skill-list">
+                        <span>Python</span>
+                        <span>Random Forest</span>
+                        <span>NumPy</span>
+                        <span>Data Preprocessing</span>
+                        <span>NLP</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        <i class="bi bi-tools"></i>
+                    </div>
+
+                    <h3>Tools & Technologies</h3>
+
+                    <div class="skill-list">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>VS Code</span>
+                        <span>Postman</span>
+                        <span>Wazuh</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="experience" id="experience">
+    <div class="container">
+
+        <div class="text-center">
+            <p class="section-label">PROFESSIONAL JOURNEY</p>
+            <h2 class="section-title">Internship Experience</h2>
+            <p class="section-subtitle">
+                Practical experience gained through industry internships.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="experience-card">
+
+                    <h3>Machine Learning Intern</h3>
+
+                    <p class="company">DLK Software Solutions</p>
+
+                    <p class="experience-date">
+                        Machine Learning Internship
+                    </p>
+
+                    <p class="mt-3">
+                        Developed DiabetesAI, a machine learning-based
+                        diabetes prediction application using the
+                        Pima Indians Diabetes Dataset.
+                    </p>
+
+                    <ul>
+                        <li>Performed data cleaning and preprocessing.</li>
+                        <li>Developed a Random Forest prediction model.</li>
+                        <li>Integrated the model with a Flask application.</li>
+                        <li>Implemented PDF report generation.</li>
+                    </ul>
+
+                    <div class="skill-list">
+                        <span>Python</span>
+                        <span>Machine Learning</span>
+                        <span>Flask</span>
+                        <span>Random Forest</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="experience-card">
+
+                    <h3>Full Stack Development Intern</h3>
+
+                    <p class="company">RETECH Solutions</p>
+
+                    <p class="experience-date">
+                        April 2025 - May 2025
+                    </p>
+
+                    <p class="mt-3">
+                        Gained practical experience in developing
+                        full-stack web applications using modern
+                        frontend and backend technologies.
+                    </p>
+
+                    <ul>
+                        <li>Developed responsive frontend components.</li>
+                        <li>Worked with React.js and Spring Boot.</li>
+                        <li>Integrated REST APIs.</li>
+                        <li>Performed database operations using MySQL.</li>
+                    </ul>
+
+                    <div class="skill-list">
+                        <span>React.js</span>
+                        <span>Java</span>
+                        <span>Spring Boot</span>
+                        <span>MySQL</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="projects" id="projects">
+    <div class="container">
+
+        <div class="text-center">
+            <p class="section-label">WHAT I HAVE BUILT</p>
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">
+                Some of the applications and solutions I have developed.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <article class="project-card">
+
+                    <div class="project-top">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+
+                    <div class="project-body">
+
+                        <h3>Student Portal Management System</h3>
+
+                        <p>
+                            A full-stack web application designed to
+                            manage student records digitally. Users can
+                            add, view, update and delete student details.
+                        </p>
+
+                        <h4>My Contribution</h4>
+
+                        <p>
+                            Developed frontend components, integrated
+                            REST APIs and connected the application
+                            with the MySQL database.
+                        </p>
+
+                        <ul class="tech-stack">
+                            <li>React.js</li>
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>MySQL</li>
+                        </ul>
+
+                    </div>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="project-card">
+
+                    <div class="project-top">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <div class="project-body">
+
+                        <h3>DiabetesAI</h3>
+
+                        <p>
+                            A machine learning-based application that
+                            provides preliminary diabetes risk predictions
+                            using patient health parameters.
+                        </p>
+
+                        <h4>My Contribution</h4>
+
+                        <p>
+                            Performed data preprocessing, trained a
+                            Random Forest model and integrated the
+                            prediction system with Flask.
+                        </p>
+
+                        <ul class="tech-stack">
+                            <li>Python</li>
+                            <li>Flask</li>
+                            <li>Random Forest</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="project-card">
+
+                    <div class="project-top">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+
+                    <div class="project-body">
+
+                        <h3>Conversational SIEM Assistant</h3>
+
+                        <p>
+                            A conversational cybersecurity assistant
+                            that enables security analysts to investigate
+                            security logs using natural-language questions.
+                        </p>
+
+                        <h4>My Contribution</h4>
+
+                        <p>
+                            Developed the React frontend, integrated
+                            FastAPI endpoints and implemented the
+                            natural-language-to-query workflow.
+                        </p>
+
+                        <ul class="tech-stack">
+                            <li>React.js</li>
+                            <li>FastAPI</li>
+                            <li>Wazuh</li>
+                            <li>LLM</li>
+                            <li>OpenSearch</li>
+                        </ul>
+
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="education" id="education">
+    <div class="container">
+
+        <div class="text-center">
+            <p class="section-label">ACADEMIC BACKGROUND</p>
+            <h2 class="section-title">Education</h2>
+            <p class="section-subtitle">
+                My academic journey and qualifications.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="education-card">
+
+                    <h3>B.Tech - Information Technology</h3>
+
+                    <p class="year">September 2023 - May 2027</p>
+
+                    <p>
+                        Sri Krishna College of Engineering and Technology,
+                        Coimbatore.
+                    </p>
+
+                    <p class="mt-2 fw-bold">
+                        CGPA: 8.68 / 10
+                    </p>
+
+                </div>
+
+                <div class="education-card">
+
+                    <h3>Higher Secondary Education</h3>
+
+                    <p class="year">12th Standard</p>
+
+                    <p>
+                        MGGM Higher Secondary School,
+                        Thiruvannamalai.
+                    </p>
+
+                    <p class="mt-2 fw-bold">
+                        Percentage: 91%
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <p class="section-label text-white">GET IN TOUCH</p>
+
+        <h2>Let's Connect & Work Together</h2>
+
+        <p>
+            I am interested in exploring new opportunities, learning
+            emerging technologies and contributing to meaningful
+            software development projects.
+        </p>
+
+        <a href="mailto:rjsavitha005@gmail.com" class="btn btn-light">
+            <i class="bi bi-envelope"></i> Send Me an Email
+        </a>
+
+        <div class="social-links">
+
+            <a href="https://www.linkedin.com/in/savitharj2005/"
+               target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </a>
+
+            <a href="https://github.com/rjsavitha1510"
+               target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="bi bi-github"></i>
+            </a>
+
+            <a href="mailto:rjsavitha005@gmail.com" aria-label="Email">
+                <i class="bi bi-envelope"></i>
+            </a>
+
+        </div>
+
+        <p class="mt-4 mb-0">
+            Email: rjsavitha005@gmail.com
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p class="mb-0">
+        © 2026 Savitha R J. All Rights Reserved.
+    </p>
+    <small>Designed and developed with Bootstrap 5.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
